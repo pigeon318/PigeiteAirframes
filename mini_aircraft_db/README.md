@@ -1,0 +1,1 @@
+this is the base of the OpenAirframesV2 project which is like my old openairframes project but written entirley by me and in C++ currently this is just some basic files and these files wil not be used in the first proper release
