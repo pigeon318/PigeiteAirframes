@@ -1,0 +1,6 @@
+
+/*
+!/.gitignore
+!/mini_aircraft_db/
+!/mini_aircraft_db/**
+/mini_aircraft_db/*.exe
