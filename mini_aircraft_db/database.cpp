@@ -3,8 +3,15 @@
 #include <iostream>
 #include <string>
 
-void Database::add(const Aircraft& a){
+bool Database::add(const Aircraft& a){
+    std::string aIcao = a.getIcao();
+    for (Aircraft &n : aircraft){
+        if (aIcao == n.getIcao()){
+            return false;
+        }
+    }
     Database::aircraft.push_back(a);
+    return true;
 }
 void  Database::listAll() const{
     for (const Aircraft& n : aircraft){

@@ -38,7 +38,13 @@ int main() {
                 std::cin >> type;
                 
                 Aircraft new_aircraft(icao,registaration,type);
-                aircraft_db.add(new_aircraft);
+                bool addAir = aircraft_db.add(new_aircraft);
+                if (addAir == false){
+                    std::cout << "aircraft with that icao already exsists\n";
+                }
+                else{
+                    std::cout << "added\n";
+                }
                 break;
 
             }
