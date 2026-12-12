@@ -15,5 +15,5 @@ std::string Aircraft::getType() const {
 Aircraft::Aircraft(const std::string& icao, const std::string& registration, const std::string& type)
     : icao(icao), registration(registration), type(type) {}
 void Aircraft::print() const {
-    std::cout << icao << " " << registration << " " << type;
+    std::cout << icao << " " << registration << " " << type << "\n";
 }

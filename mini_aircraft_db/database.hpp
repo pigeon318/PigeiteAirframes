@@ -4,7 +4,12 @@
 #include <string>
 
 
-class database{
+class Database{
     private:
-        void add(const Aircraft& a)   
-}
+        std::vector<Aircraft> aircraft;
+    public:
+        void add(const Aircraft& a);
+        void listAll() const;
+        Aircraft* findByIcao(const std::string& icao);
+        int countByType(const std::string& type) const;
+};
