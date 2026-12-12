@@ -14,23 +14,65 @@ void outIcaoSResult(Aircraft* icaoSRes){
 
 
 int main() {
-
-    Aircraft gdrtb("4072DC", "G-DRTB", "B737-8");
-    Aircraft test320("ACDEFG", "G-A3201", "A320");
-    Aircraft test3202("SJSIMX", "G-A3202", "A320");
-    Aircraft test380("PSNDJS", "G-A3801", "A380");
     Database aircraft_db;
+    int choice = 0;
+    std::cout << "welcome to OpenAirframesV2\n";
+    while (choice != 5){
+        std::cout << "1) add a aircraft\n";
+        std::cout << "2) list all aircraft\n";
+        std::cout << "3) search by icao\n";
+        std::cout << "4) count amount of aircraft by type\n";
+        std::cout << "5) quit\n";
+        std::cin >> choice;
 
-    aircraft_db.add(gdrtb);
-    aircraft_db.add(test320);
-    aircraft_db.add(test3202);
-    aircraft_db.add(test380);
-    aircraft_db.listAll();
-    Aircraft* icaoT = aircraft_db.findByIcao("4072DC");
-    Aircraft* icaoT2 = aircraft_db.findByIcao("abcdef");
-    outIcaoSResult(icaoT);
-    outIcaoSResult(icaoT2);
-    int countA320 = aircraft_db.countByType("A320");
-    std::cout << "there are " << countA320 << " A320s\n";
+        switch (choice) {
+            case 1: {
+                std::string icao;
+                std::string registaration;
+                std::string type;
+                std::cout << "whats the aircrafts icao hex code?\n";
+                std::cin >> icao;
+                std::cout << "whats the aircrafts registartion?\n";
+                std::cin >> registaration;
+                std::cout << "whats the aircrafts type?\n";
+                std::cin >> type;
+                
+                Aircraft new_aircraft(icao,registaration,type);
+                aircraft_db.add(new_aircraft);
+                break;
+
+            }
+            case 2: {
+                aircraft_db.listAll();
+                break;
+            }
+            case 3: {
+                std::string icao;
+                std::cout << "what icao do you want to search for?\n";
+                std::cin >> icao;
+                Aircraft* res = aircraft_db.findByIcao(icao);
+                outIcaoSResult(res);
+                break;  
+            }
+            case 4: {
+                std::string type;
+                std::cout << "what type do you want to count\n";
+                std::cin >> type;
+                int amount = aircraft_db.countByType(type);
+                std::cout << "there are " << amount << " " << type << "s\n";
+                break;
+            }
+            case 5: {
+                break;
+            }
+            default: {
+                std::cout << "invalid option";
+                break;
+            }
+        }
+            
+    }
+    
+
 
 }
