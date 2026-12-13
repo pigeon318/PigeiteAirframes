@@ -1,6 +1,7 @@
 #include <iostream>
 #include "aircraft.hpp"
 #include "database.hpp"
+#include <limits>
 
 void outIcaoSResult(Aircraft* icaoSRes){
     if (icaoSRes == nullptr){
@@ -26,7 +27,7 @@ int main() {
         std::cin >> choice;
 
         switch (choice) {
-            case 1: {
+                        case 1: {
                 std::string icao;
                 std::string registaration;
                 std::string type;
@@ -34,10 +35,28 @@ int main() {
                 std::cin >> icao;
                 std::cout << "whats the aircrafts registartion?\n";
                 std::cin >> registaration;
-                std::cout << "whats the aircrafts type?\n";
+                std::cout << "whats the aircrafts type? (simple type like B737 no detail)\n";
                 std::cin >> type;
+                int year_built;
+                std::string country_of_reg;
+                std::string op;
+                std::string manufacturer;
+                std::string model;
+                std::cout << "what year was the aircraft built?\n";
+                std::cin >> year_built;
+                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                std::cout << "whats the aircrafts country of registration?\n";
+                std::getline(std::cin, country_of_reg);
+                std::cout << "whats the aircrafts operator?\n";
+                std::getline(std::cin, op);
+                std::cout << "whats the aircrafts model? such as B737-86N\n";
+                std::getline(std::cin, model);
+                std::cout << "whats the aircrafts manufacterer?\n";
+                std::getline(std::cin, manufacturer);
+
+
                 
-                Aircraft new_aircraft(icao,registaration,type);
+                Aircraft new_aircraft(icao,registaration,type,year_built,country_of_reg,op,manufacturer,model);
                 bool addAir = aircraft_db.add(new_aircraft);
                 if (addAir == false){
                     std::cout << "aircraft with that icao already exsists\n";
