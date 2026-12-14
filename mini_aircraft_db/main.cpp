@@ -17,7 +17,7 @@ void outIcaoSResult(Aircraft* icaoSRes){
 int main() {
     Database aircraft_db;
     int choice = 0;
-    std::cout << "welcome to OpenAirframesV2\n";
+    std::cout << "welcome to Pigeite Airframes\n";
     while (choice != 5){
         std::cout << "1) add a aircraft\n";
         std::cout << "2) list all aircraft\n";

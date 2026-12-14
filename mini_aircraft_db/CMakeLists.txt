@@ -1,8 +1,13 @@
 cmake_minimum_required(VERSION 3.20)
-project(OpenAirframesV2 LANGUAGES CXX)
-
+project(PigeiteAirframes LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
+add_library(sqlite3 STATIC sqlite/sqlite3.c)
+target_include_directories(sqlite3 PUBLIC sqlite)
 add_executable(main main.cpp aircraft.cpp database.cpp)
 target_compile_options(main PRIVATE -Wall -Wextra)
+add_executable(sqlite_test sqlitetest.cpp)
+target_compile_options(sqlite_test PRIVATE -Wall -Wextra)
+target_link_libraries(sqlite_test PRIVATE sqlite3)
+add_executable(sqlite_shell sqlite/shell.c)
+target_link_libraries(sqlite_shell PRIVATE sqlite3)
