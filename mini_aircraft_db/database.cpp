@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <optional>
+#include "validation.hpp"
 
 static std::string colText(sqlite3_stmt* stmt, int col){
     const unsigned char* text = sqlite3_column_text(stmt, col);
@@ -49,7 +50,12 @@ bool Database::add(const Aircraft &a){
         std::cout << sqlite3_errmsg(db) << "\n";
         return false;
    }
-   sqlite3_bind_text(stmt,1,a.getIcao().c_str(),-1,SQLITE_TRANSIENT);
+   std::string icao = a.getIcao();
+   std::string nicao = normaliseIcao(icao);
+   if (isValidIcao(nicao) == false){
+        return false;
+   }
+   sqlite3_bind_text(stmt,1,nicao.c_str(),-1,SQLITE_TRANSIENT);
    sqlite3_bind_text(stmt,2,a.getRegistration().c_str(),-1,SQLITE_TRANSIENT);
    sqlite3_bind_text(stmt,3,a.getType().c_str(),-1,SQLITE_TRANSIENT);
    sqlite3_bind_int(stmt,4,a.getYearBuilt());
@@ -75,13 +81,14 @@ std::optional<Aircraft> Database::findByIcao(const std::string& icao){
         return std::nullopt;
     }
        std::string read_sql = "SELECT * FROM aircraft WHERE icao = ?";
+    std::string nicao = normaliseIcao(icao);
    sqlite3_stmt* rsql = nullptr;
    int read_res = sqlite3_prepare_v2(db,read_sql.c_str(),-1,&rsql,nullptr);
    if (read_res != SQLITE_OK){
     std::cout << sqlite3_errmsg(db) << "\n";
     return std::nullopt;
    }
-   sqlite3_bind_text(rsql,1,icao.c_str(),-1,SQLITE_TRANSIENT);
+   sqlite3_bind_text(rsql,1,nicao.c_str(),-1,SQLITE_TRANSIENT);
    int step_read = sqlite3_step(rsql);
    if (step_read == SQLITE_ROW){
      Aircraft plane(colText(rsql,0), colText(rsql,1), colText(rsql,2), sqlite3_column_int(rsql,3), colText(rsql,4), colText(rsql,5), colText(rsql,6), colText(rsql,7));

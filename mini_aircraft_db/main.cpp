@@ -2,6 +2,7 @@
 #include "aircraft.hpp"
 #include "database.hpp"
 #include <limits>
+#include "validation.hpp"
 
 void outIcaoSResult(const std::optional<Aircraft>& icaoSRes){
     if (!icaoSRes){
@@ -33,6 +34,12 @@ int main() {
                 std::string type;
                 std::cout << "whats the aircrafts icao hex code?\n";
                 std::cin >> icao;
+                icao = normaliseIcao(icao);
+                bool val = isValidIcao(icao);
+                if (val == false){
+                    std::cout << "error icao must be 6 digits long and only made of valid hex digits\n";
+                    break;
+                }
                 std::cout << "whats the aircrafts registartion?\n";
                 std::cin >> registaration;
                 std::cout << "whats the aircrafts type? (simple type like B737 no detail)\n";
@@ -75,6 +82,12 @@ int main() {
                 std::string icao;
                 std::cout << "what icao do you want to search for?\n";
                 std::cin >> icao;
+                icao = normaliseIcao(icao);
+                bool val = isValidIcao(icao);
+                if (val == false){
+                    std::cout << "error icao must be 6 digits long and only made of valid hex digits\n";
+                    break;
+                }
                 auto res = aircraft_db.findByIcao(icao);
                 outIcaoSResult(res);
                 break;  
