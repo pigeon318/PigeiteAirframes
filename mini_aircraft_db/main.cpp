@@ -3,8 +3,8 @@
 #include "database.hpp"
 #include <limits>
 
-void outIcaoSResult(Aircraft* icaoSRes){
-    if (icaoSRes == nullptr){
+void outIcaoSResult(const std::optional<Aircraft>& icaoSRes){
+    if (!icaoSRes){
         std::cout << "No aircraft with that icao found\n";
     }
     else{
@@ -15,7 +15,7 @@ void outIcaoSResult(Aircraft* icaoSRes){
 
 
 int main() {
-    Database aircraft_db;
+    Database aircraft_db("pigeiteairframes.db");
     int choice = 0;
     std::cout << "welcome to Pigeite Airframes\n";
     while (choice != 5){
@@ -75,7 +75,7 @@ int main() {
                 std::string icao;
                 std::cout << "what icao do you want to search for?\n";
                 std::cin >> icao;
-                Aircraft* res = aircraft_db.findByIcao(icao);
+                auto res = aircraft_db.findByIcao(icao);
                 outIcaoSResult(res);
                 break;  
             }

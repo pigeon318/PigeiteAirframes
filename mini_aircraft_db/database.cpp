@@ -118,3 +118,20 @@ int Database::countByType(const std::string& type) const{
     sqlite3_finalize(cstmt);
     return count;
 }
+void Database::listAll() const{
+    if (db == nullptr){
+        return;
+    }
+    std::string sql = "SELECT * FROM aircraft;";
+    sqlite3_stmt* stmt = nullptr;
+    int prep_lall = sqlite3_prepare_v2(db,sql.c_str(),-1,&stmt,nullptr);
+    if (prep_lall != SQLITE_OK){
+        std::cout << sqlite3_errmsg(db) << "\n";
+        return;
+    }
+    while (sqlite3_step(stmt) == SQLITE_ROW){
+        Aircraft plane(colText(stmt,0), colText(stmt,1), colText(stmt,2), sqlite3_column_int(stmt,3), colText(stmt,4), colText(stmt,5), colText(stmt,6), colText(stmt,7));
+        plane.print();
+    }
+    sqlite3_finalize(stmt);
+}
