@@ -9,14 +9,11 @@ int main(){
         sqlite3_close(db);
         return 1;
     }
-    
     std::cout <<  sqlite3_libversion() << "\n";
     std::string sql = "CREATE TABLE IF NOT EXISTS aircraft(icao TEXT PRIMARY KEY,"
     "registration TEXT, type TEXT, year_built INTEGER,"
     "country_of_reg TEXT, op TEXT, manufacturer TEXT, model TEXT);";
-
     char *errmsg = nullptr;
-
    int exec_res = sqlite3_exec(db,sql.c_str(),nullptr,nullptr,&errmsg);
    if (exec_res != SQLITE_OK){
     std::cout << errmsg;
@@ -24,7 +21,6 @@ int main(){
     sqlite3_close(db);
     return 1;
    }
-   
    std::string row_sql = "INSERT INTO aircraft VALUES (?,?,?,?,?,?,?,?)"; 
    sqlite3_stmt* stmt = nullptr;
    int prep_res = sqlite3_prepare_v2(db,row_sql.c_str(),-1,&stmt,nullptr);

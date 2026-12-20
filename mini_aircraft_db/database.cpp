@@ -43,16 +43,16 @@ bool Database::add(const Aircraft &a){
     if (db == nullptr){
         return false;
     }
+   std::string icao = a.getIcao();
+   std::string nicao = normaliseIcao(icao);
+   if (isValidIcao(nicao) == false){
+        return false;
+   }
    std::string row_sql = "INSERT INTO aircraft VALUES (?,?,?,?,?,?,?,?)"; 
    sqlite3_stmt* stmt = nullptr;
    int prep_res = sqlite3_prepare_v2(db,row_sql.c_str(),-1,&stmt,nullptr);
    if (prep_res != SQLITE_OK){
         std::cout << sqlite3_errmsg(db) << "\n";
-        return false;
-   }
-   std::string icao = a.getIcao();
-   std::string nicao = normaliseIcao(icao);
-   if (isValidIcao(nicao) == false){
         return false;
    }
    sqlite3_bind_text(stmt,1,nicao.c_str(),-1,SQLITE_TRANSIENT);

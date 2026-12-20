@@ -14,6 +14,11 @@ void outIcaoSResult(const std::optional<Aircraft>& icaoSRes){
     }
 }
 
+void discardLine(){
+    std::cin.clear();
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
 
 int main() {
     Database aircraft_db("pigeiteairframes.db");
@@ -26,6 +31,15 @@ int main() {
         std::cout << "4) count amount of aircraft by type\n";
         std::cout << "5) quit\n";
         std::cin >> choice;
+        if(!std::cin){
+            if (std::cin.eof() == true){
+                return 0;
+            }
+            discardLine();
+            std::cout << "invalid option\n";
+            continue;
+        }
+
 
         switch (choice) {
                         case 1: {
@@ -38,19 +52,31 @@ int main() {
                 bool val = isValidIcao(icao);
                 if (val == false){
                     std::cout << "error icao must be 6 digits long and only made of valid hex digits\n";
+                    if (std::cin.eof() == true){
+                        return 0;
+                    }
+                    discardLine();
                     break;
                 }
                 std::cout << "whats the aircrafts registartion?\n";
                 std::cin >> registaration;
                 std::cout << "whats the aircrafts type? (simple type like B737 no detail)\n";
                 std::cin >> type;
-                int year_built;
+                int year_built = 0;
                 std::string country_of_reg;
                 std::string op;
                 std::string manufacturer;
                 std::string model;
                 std::cout << "what year was the aircraft built?\n";
                 std::cin >> year_built;
+                if(!std::cin){
+                    if (std::cin.eof() == true){
+                        return 0;
+                    }
+                    discardLine();
+                    std::cout << "something went wrong\n";
+                    break;
+                    }
                 std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                 std::cout << "whats the aircrafts country of registration?\n";
                 std::getline(std::cin, country_of_reg);
@@ -86,6 +112,10 @@ int main() {
                 bool val = isValidIcao(icao);
                 if (val == false){
                     std::cout << "error icao must be 6 digits long and only made of valid hex digits\n";
+                    if (std::cin.eof() == true){
+                        return 0;
+                    }
+                    discardLine();
                     break;
                 }
                 auto res = aircraft_db.findByIcao(icao);
@@ -104,7 +134,7 @@ int main() {
                 break;
             }
             default: {
-                std::cout << "invalid option";
+                std::cout << "invalid option\n";
                 break;
             }
         }
